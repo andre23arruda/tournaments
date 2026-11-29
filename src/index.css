@@ -1,19 +1,158 @@
 @import "tailwindcss";
 
-body {
-    font-family: "Oswald", sans-serif;
+/*
+ * Tokens (emilkowalski/skills — emil-design-eng / animate)
+ * Overriding Tailwind's ease-out / ease-in-out so every `ease-out` utility
+ * in the app uses the strong custom curves instead of the weak built-ins.
+ */
+@theme {
+  --font-sans: "Oswald", ui-sans-serif, system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Feedback: every pressable element answers the press ---------- */
+.btn-press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+/* ---------- Hover affordances: pointer devices only ---------- */
+.row-hover,
+.card-hover {
+  transition: background-color 200ms ease, border-color 200ms ease;
+}
+.row-index {
+  transition: color 200ms ease;
+}
+.arrow-nudge {
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .row-hover:hover {
+    background-color: var(--row-hover-bg, rgb(0 0 0 / 0.03));
+  }
+  .row-hover:hover .row-index {
+    color: #ea580c;
+  }
+  .card-hover:hover {
+    border-color: rgb(234 88 12 / 0.55);
+  }
+  .group:hover .arrow-nudge {
+    transform: translate(2px, -2px);
+  }
+}
+
+/* ---------- Hero choreography (seen once per visit: marketing budget) ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--y, 12px));
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes reveal-x {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+.rise {
+  animation: rise 600ms var(--ease-out) var(--d, 0ms) both;
+}
+.fade-in {
+  animation: fade 500ms ease var(--d, 0ms) both;
+}
+/* Bracket: connectors draw, winners fill — explains the automatic bracket */
+.draw-x {
+  animation: reveal-x 320ms var(--ease-out) var(--d, 0ms) both;
+}
+.win-fill {
+  animation: reveal-x 450ms var(--ease-out) var(--d, 0ms) both;
+}
+
+/* ---------- State swaps inside demos (interruptible transitions) ---------- */
+.swap {
+  transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+}
+.seg-indicator {
+  transition: transform 250ms var(--ease-in-out);
+}
+
+/* ---------- Modal (centered, so no origin-aware scaling) ---------- */
+.modal-backdrop {
+  transition: opacity 200ms ease;
+}
+.modal-panel {
+  transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+}
+
+@starting-style {
+  .swap {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  .modal-backdrop {
+    opacity: 0;
+  }
+  .modal-panel {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+/* ---------- Reduced motion: gentler, not zero ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .rise {
+    animation-name: fade;
+  }
+  .draw-x,
+  .win-fill {
+    animation: none;
+  }
+  .btn-press:active {
+    transform: none;
+  }
+  .swap,
+  .modal-panel {
+    transform: none !important;
+  }
+  .seg-indicator,
+  .arrow-nudge {
+    transition: none;
+  }
+}
+
+/* Legacy (used elsewhere in the app) */
 @keyframes pulseBorder {
-    0%, 100% {
-        border-color: transparent;
-    }
-    50% {
-        border-color: #afafaf;
-    }
+  0%,
+  100% {
+    border-color: transparent;
+  }
+  50% {
+    border-color: #afafaf;
+  }
 }
 
 .animate-border {
-    border: 2px solid transparent;
-    animation: pulseBorder 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  border: 2px solid transparent;
+  animation: pulseBorder 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
