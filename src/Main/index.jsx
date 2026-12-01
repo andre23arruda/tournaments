@@ -600,7 +600,7 @@ export default function LandingPage() {
             tk={tk}
             index="01"
             label="Funcionalidades"
-            title={<>Monte o seu torneio<br className="hidden sm:block" />em alguns segundos</>}
+            title={<>Monte o seu torneio<br className="hidden sm:block" /> em alguns segundos</>}
             intro="Do chaveamento ao pódio: o sistema cuida dos placares e contas para você não ter dor de cabeça."
           />
 
@@ -860,7 +860,7 @@ export default function LandingPage() {
             tk={tk}
             index="05"
             label="Planos"
-            title="Preço de placar aberto"
+            title="Mensalidade ou Avulso"
             intro="Pague por evento, sem compromisso, ou libere tudo para a sua arena com a mensalidade."
           />
 
