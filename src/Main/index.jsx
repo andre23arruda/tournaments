@@ -969,7 +969,7 @@ export default function LandingPage() {
             </h2>
             <div className="lg:col-span-4">
               <p className={`text-lg font-light leading-relaxed tracking-[0.01em] mb-8 ${tk.invertMuted}`}>
-                Fale com a gente e tenha seu primeiro evento ou sua arena no ar ainda hoje.
+                Fale com a gente e crie seu primeiro torneio ainda hoje.
               </p>
               <button onClick={openWhats} className={`${BTN_PRIMARY} w-full sm:w-auto`}>
                 Falar no WhatsApp
